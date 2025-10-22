@@ -35,7 +35,7 @@ export const pastEvents = [
     date: "September 2024",
     location: "Singapore",
     image:
-      "https://images.unsplash.com/photo-1581091215367-59ab6c76d8eb?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=800&q=80", // AI concept image
   },
   {
     title: "InnoVerse Hackathon 2024",
@@ -56,7 +56,7 @@ export const pastEvents = [
     date: "October 2023",
     location: "Dubai",
     image:
-      "https://images.unsplash.com/photo-1621508102775-e1e6b9a5f8b0?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1627308595229-7830a5c91f9f?auto=format&fit=crop&w=800&q=80", // tema blockchain & teknologi
   },
   {
     title: "Sustainable Tech Forum 2023",
@@ -98,7 +98,7 @@ export const pastEvents = [
     date: "December 2020",
     location: "London",
     image:
-      "https://images.unsplash.com/photo-1603791452906-cb82c9c81f5e?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=800&q=80", // tema robotika
   },
   {
     title: "Global Innovation Forum 2020",
@@ -140,7 +140,7 @@ export const pastEvents = [
     date: "June 2017",
     location: "Kuala Lumpur",
     image:
-      "https://images.unsplash.com/photo-1531497865146-43a5f5e6f9ea?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=800&q=80", // creative innovation event
   },
   {
     title: "AI Frontiers 2017",

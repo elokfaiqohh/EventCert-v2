@@ -1,14 +1,12 @@
 import React from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Navbar from "./components/Navbar";
-import './App.css'
-
-// Import halaman (sementara dummy)
-import Home from "./pages/Home";
+import Home from "./pages/HomePage";
 import Events from "./pages/EventPage";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Footer from "./components/Footer";
+import './App.css'
 
 function App() {
   return (

@@ -1,29 +1,54 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import EventCard from "./EventCard";
-import { upcomingEvents, pastEvents } from "../data/eventData"; 
+import { upcomingEvents, pastEvents } from "../data/eventData";
 
 const Events = () => {
   const [showAll, setShowAll] = useState(false);
+  const [currentImage, setCurrentImage] = useState(0);
 
   const visiblePastEvents = showAll ? pastEvents : pastEvents.slice(0, 9);
+
+  // daftar background hero yang ganti otomatis
+  const heroImages = [
+    "https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80",
+    "https://images.unsplash.com/photo-1532619187608-e5375cab36aa?auto=format&fit=crop&w=800&q=80",
+  ];
+
+  // logika pergantian gambar tiap 5 detik
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentImage((prev) => (prev + 1) % heroImages.length);
+    }, 5000);
+    return () => clearInterval(interval);
+  }, []);
 
   return (
     <div className="bg-gray-950 text-white min-h-screen">
       {/* Hero */}
-      <section className="relative text-center py-24 bg-gradient-to-b from-blue-900/60 to-gray-900">
-        <h1 className="text-5xl font-extrabold mb-4">Explore Our Events</h1>
-        <p className="text-gray-300 text-lg max-w-2xl mx-auto">
-          Discover upcoming and past events that bring innovation, collaboration,
-          and inspiration together.
-        </p>
+      <section
+        className="relative text-center py-24 bg-cover bg-center transition-all duration-1000 ease-in-out"
+        style={{
+          backgroundImage: `url(${heroImages[currentImage]})`,
+        }}
+      >
+        <div className="absolute inset-0 bg-black/40"></div>
 
-        {/* Search bar */}
-        <div className="mt-8">
-          <input
-            type="text"
-            placeholder="Search events..."
-            className="px-6 py-3 w-80 rounded-full text-white bg-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-400"
-          />
+        <div className="py-24 relative z-10">
+          <h1 className="text-5xl font-extrabold mb-4">Explore Our Events</h1>
+          <p className="text-gray-200 text-lg max-w-2xl mx-auto">
+            Discover upcoming and past events that bring innovation,
+            collaboration, and inspiration together.
+          </p>
+
+          {/* Search bar */}
+          <div className="mt-8">
+            <input
+              type="text"
+              placeholder="Search events..."
+              className="mt-12 px-6 py-3 w-80 rounded-full text-white bg-gray-800/80 focus:outline-none focus:ring-2 focus:ring-blue-400 placeholder-gray-400"
+            />
+          </div>
         </div>
       </section>
 

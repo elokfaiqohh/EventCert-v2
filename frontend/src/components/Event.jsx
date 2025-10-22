@@ -52,9 +52,9 @@ const Event = () => {
   };
 
   return (
-    <section className="bg-gray-900 text-white py-20 px-6 relative">
+    <section className="bg-gray-100 text-black py-20 px-6 relative">
       <div className="container mx-auto max-w-[90%] text-center">
-        <h2 className="text-4xl font-bold mb-10">Upcoming Events</h2>
+        <h3 className="text-3xl font-bold mb-10">Upcoming Events</h3>
 
         {/* Tombol panah kiri */}
         <button

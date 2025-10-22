@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from "react";
 
 const images = [
-  "https://images.unsplash.com/photo-1503424886300-4a8ca4b828b5?auto=format&fit=crop&w=1600&q=80",
-  "https://images.unsplash.com/photo-1515165562835-c4c6b62e3a43?auto=format&fit=crop&w=1600&q=80",
-  "https://images.unsplash.com/photo-1506784365847-bbad939e9335?auto=format&fit=crop&w=1600&q=80",
+  "https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=800&q=80",
+  "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80",
+  "https://images.unsplash.com/photo-1532619187608-e5375cab36aa?auto=format&fit=crop&w=800&q=80",
 ];
 
 const Hero = () => {
@@ -25,7 +25,7 @@ const Hero = () => {
         backgroundPosition: "center",
       }}
     >
-      <div className="absolute inset-0 bg-black bg-opacity-50"></div>
+      <div className="absolute inset-0 bg-black/20"></div>
       <div className="relative z-10 max-w-2xl">
         <h1 className="text-5xl font-bold mb-4">Welcome to CERT 2025</h1>
         <p className="text-lg text-gray-200">
