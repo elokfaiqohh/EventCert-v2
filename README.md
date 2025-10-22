@@ -24,10 +24,10 @@ Dengan EventCert, penyelenggara dapat mengelola acara secara **lebih efisien, te
 |----------------|-------------------------------|
 | Frontend       | React.js (Vite)               |
 | Backend        | Laravel                       |
-| Database       | MySQL / MariaDB               |
+| Database       | PostgreSQL                    |
 | API            | RESTful API                   |
 | Authentication | JWT / Laravel Sanctum         |
-| Styling        | TailwindCSS / Bootstrap       |
+| Styling        | TailwindCSS                   |
 
 ---
 
