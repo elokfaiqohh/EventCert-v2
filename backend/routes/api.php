@@ -29,14 +29,14 @@ Route::prefix('auth')->group(function () {
 // Endpoint ini untuk form pendaftaran webinar (tidak perlu login)
 Route::post('peserta/daftar', [PesertaController::class, 'store']);
 
-
+Route::apiResource('events', EventController::class);
 /*
 |--------------------------------------------------------------------------
 | Rute Terproteksi (Wajib Login dengan JWT)
 |--------------------------------------------------------------------------
 */
 Route::middleware('auth:api')->group(function () {
-    
+
     // Rute Auth (logout, me, refresh)
     Route::prefix('auth')->group(function () {
         Route::post('logout', [AuthController::class, 'logout']);
@@ -49,7 +49,7 @@ Route::middleware('auth:api')->group(function () {
     Route::apiResource('templates', TemplateController::class);
     Route::apiResource('rekap-sertifikat', RekapSertifikatController::class);
     Route::apiResource('rekap-peserta', RekapPesertaController::class);
-    
+
     // Rute Peserta (khusus admin/user yg login, kecuali 'store' yg sudah publik)
     Route::apiResource('peserta', PesertaController::class)->except(['store']);
 });

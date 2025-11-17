@@ -1,45 +1,103 @@
-import React from "react";
-import { Link } from "react-router-dom";
+import React, { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { register } from "../utils/services/AuthService"; 
 
 const Register = () => {
+  const [nama, setNama] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [passwordConfirmation, setPasswordConfirmation] = useState("");
+  const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
+  const navigate = useNavigate();
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setError("");
+    setSuccess("");
+
+    if (password !== passwordConfirmation) {
+      setError("Password dan konfirmasi password tidak sama!");
+      return;
+    }
+
+    try {
+      await register(nama, email, password, passwordConfirmation);
+      setSuccess("Akun berhasil dibuat! Silakan login.");
+      setTimeout(() => {
+        navigate("/login");
+      }, 1500);
+    } catch (err) {
+      if (err.response && err.response.data) {
+        setError(err.response.data.message || "Terjadi kesalahan, coba lagi.");
+      } else {
+        setError("Terjadi kesalahan, coba lagi.");
+      }
+    }
+  };
+
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50">
-      <div className="bg-white shadow-lg rounded-2xl p-8 w-full max-w-md">
-        <h2 className="text-2xl font-semibold text-center text-gray-800 mb-6">
+    <div className="flex items-center justify-center min-h-screen bg-gray-950">
+      <div className="w-full max-w-lg p-6 shadow-lg bg-gray-950 rounded-2xl">
+        <h2 className="mb-6 text-2xl font-semibold text-center text-white">
           Buat Akun Baru
         </h2>
 
-        <form className="space-y-4">
+        <form className="space-y-4" onSubmit={handleSubmit}>
+          {error && <p className="text-red-500">{error}</p>}
+          {success && <p className="text-green-500">{success}</p>}
+
           <div>
-            <label className="block text-gray-600 mb-1">Nama Lengkap</label>
+            <label className="block mb-1 text-white">Nama Lengkap</label>
             <input
               type="text"
-              className="w-full border rounded-lg p-2 focus:ring-2 focus:ring-blue-500 outline-none placeholder-gray-400"
+              value={nama}
+              onChange={(e) => setNama(e.target.value)}
+              className="w-full p-2 text-white placeholder-gray-400 border rounded-lg outline-none focus:ring-2 focus:ring-blue-500"
               placeholder="nama lengkap kamu"
+              required
             />
           </div>
 
           <div>
-            <label className="block text-gray-600 mb-1">Email</label>
+            <label className="block mb-1 text-white">Email</label>
             <input
               type="email"
-              className="w-full border rounded-lg p-2 focus:ring-2 focus:ring-blue-500 outline-none placeholder-gray-400"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              className="w-full p-2 text-white placeholder-gray-400 border rounded-lg outline-none focus:ring-2 focus:ring-blue-500"
               placeholder="masukkan email kamu"
+              required
             />
           </div>
 
           <div>
-            <label className="block text-gray-600 mb-1">Kata Sandi</label>
+            <label className="block mb-1 text-white">Kata Sandi</label>
             <input
               type="password"
-              className="w-full border rounded-lg p-2 focus:ring-2 focus:ring-blue-500 outline-none placeholder-gray-400"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              className="w-full p-2 text-white placeholder-gray-400 border rounded-lg outline-none focus:ring-2 focus:ring-blue-500"
               placeholder="••••••••"
+              required
+            />
+          </div>
+
+          <div>
+            <label className="block mb-1 text-white">Konfirmasi Kata Sandi</label>
+            <input
+              type="password"
+              value={passwordConfirmation}
+              onChange={(e) => setPasswordConfirmation(e.target.value)}
+              className="w-full p-2 text-white placeholder-gray-400 border rounded-lg outline-none focus:ring-2 focus:ring-blue-500"
+              placeholder="••••••••"
+              required
             />
           </div>
 
           <button
             type="submit"
-            className="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition"
+            className="w-full py-2 text-white transition bg-blue-600 rounded-lg cursor-pointer hover:bg-blue-700"
           >
             Daftar
           </button>
@@ -49,7 +107,7 @@ const Register = () => {
 
         <button
           type="button"
-          className="w-full border border-gray-300 py-2 rounded-lg flex items-center justify-center gap-2 hover:bg-gray-100 transition"
+          className="flex items-center justify-center w-full gap-2 py-2 transition border border-gray-300 rounded-lg hover:bg-gray-100"
         >
           <img
             src="https://www.svgrepo.com/show/355037/google.svg"
@@ -59,11 +117,11 @@ const Register = () => {
           Lanjutkan dengan Google
         </button>
 
-        <p className="text-center text-gray-600 text-sm mt-6">
+        <p className="mt-6 text-sm text-center text-white">
           Sudah punya akun?{" "}
           <Link
             to="/login"
-            className="text-blue-600 font-semibold hover:underline"
+            className="font-semibold text-blue-600 hover:underline"
           >
             Masuk di sini
           </Link>
