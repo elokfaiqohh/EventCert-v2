@@ -28,8 +28,6 @@ Route::prefix('auth')->group(function () {
 */
 // Endpoint ini untuk form pendaftaran webinar (tidak perlu login)
 Route::post('peserta/daftar', [PesertaController::class, 'store']);
-
-Route::apiResource('events', EventController::class);
 /*
 |--------------------------------------------------------------------------
 | Rute Terproteksi (Wajib Login dengan JWT)
