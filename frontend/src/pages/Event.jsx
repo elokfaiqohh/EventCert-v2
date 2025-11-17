@@ -3,7 +3,7 @@ import Hero from "../components/Hero";
 import EventCard from "../components/EventCard";
 import { upcomingEvents, pastEvents } from "../data/eventData";
 
-const EventPage = () => {
+const Event = () => {
   const [showAll, setShowAll] = useState(false);
   const [searchTerm, setSearchTerm] = useState("");
 
@@ -78,4 +78,4 @@ const EventPage = () => {
   );
 };
 
-export default EventPage;
+export default Event;
