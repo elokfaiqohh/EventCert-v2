@@ -1,25 +1,23 @@
-import api from "../api";
+import axios from "axios";
 
-// Ambil semua event
-export const getEvents = async () => {
-  const response = await api.get("/events");
-  return response.data;
+// Ambil token JWT dari localStorage (atau context/global state jika ada)
+const getAuthHeader = () => {
+  const token = localStorage.getItem("token");
+  return { Authorization: `Bearer ${token}` };
 };
 
-// Buat event baru
-export const createEvent = async (eventData) => {
-  const response = await api.post("/events", eventData);
-  return response.data;
+const EventService = {
+  getEvents: async () => {
+    try {
+      const res = await axios.get("/api/events", {
+        headers: getAuthHeader(),
+      });
+      return res.data;
+    } catch (err) {
+      console.error("Failed to fetch events:", err);
+      return [];
+    }
+  },
 };
 
-// Update event
-export const updateEvent = async (id, eventData) => {
-  const response = await api.put(`/events/${id}`, eventData);
-  return response.data;
-};
-
-// Hapus event
-export const deleteEvent = async (id) => {
-  const response = await api.delete(`/events/${id}`);
-  return response.data;
-};
+export default EventService;
